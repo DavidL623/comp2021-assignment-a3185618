@@ -17,3 +17,4 @@ C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Application\ob
 C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Application\obj\Debug\net10.0\RecipeManagement.Application.pdb
 C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Application\obj\Debug\net10.0\RecipeManagement.Application.genruntimeconfig.cache
 C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Application\obj\Debug\net10.0\ref\RecipeManagement.Application.dll
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Application\obj\Debug\net10.0\RecipeManagement.Application.sourcelink.json

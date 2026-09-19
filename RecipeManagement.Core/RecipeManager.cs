@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 
 namespace RecipeManagement.Core;
 
@@ -12,13 +13,23 @@ public sealed class RecipeManager : IRecipeManager
 {
     // TODO Part A: add your private collection fields here.
 
+    private Dictionary<int, Recipe> recipe = new Dictionary<int, Recipe>();
+
     public RecipeManager(IEnumerable<Recipe> recipes)
     {
         // TODO Part A: validate recipes and build Dictionary<int, Recipe>.
-        _ = recipes;
+        if (recipes == null)
+        {
+            throw new ArgumentNullException(nameof(recipes));
+        }
+
+        foreach (var i in recipes)
+        {
+            this.recipe.Add(i.Id, i);
+        }
     }
 
-    public int RecipeCount => 0;
+    public int RecipeCount => recipe.Count;
     public int ShoppingItemCount => 0;
     public int CookingPlanCount => 0;
     public int PendingInstructionCount => 0;
@@ -27,8 +38,17 @@ public sealed class RecipeManager : IRecipeManager
     public bool AddRecipe(Recipe recipe) =>
         throw new NotImplementedException("Part A: implement AddRecipe.");
 
-    public Recipe? FindRecipe(int recipeId) =>
-        throw new NotImplementedException("Part A: implement FindRecipe.");
+    public Recipe? FindRecipe(int recipeId)
+    {
+        if(recipe.TryGetValue(recipeId, out Recipe? foundRecipe))
+        {
+            return foundRecipe;
+        }
+        else
+        {
+            return null;
+        }
+    }
 
     public bool RemoveRecipe(int recipeId) =>
         throw new NotImplementedException("Part A: implement RemoveRecipe.");

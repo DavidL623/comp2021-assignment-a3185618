@@ -98,3 +98,4 @@ C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Tests\obj\Debu
 C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Tests\obj\Debug\net10.0\RecipeManagement.Tests.pdb
 C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Tests\obj\Debug\net10.0\RecipeManagement.Tests.genruntimeconfig.cache
 C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Tests\obj\Debug\net10.0\ref\RecipeManagement.Tests.dll
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Tests\obj\Debug\net10.0\RecipeManagement.Tests.sourcelink.json

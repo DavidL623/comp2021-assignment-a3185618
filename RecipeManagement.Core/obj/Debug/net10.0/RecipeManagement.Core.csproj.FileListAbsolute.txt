@@ -9,3 +9,4 @@ C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug
 C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\refint\RecipeManagement.Core.dll
 C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\RecipeManagement.Core.pdb
 C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\ref\RecipeManagement.Core.dll
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\RecipeManagement.Core.sourcelink.json
