@@ -1,0 +1,11 @@
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\bin\Debug\net10.0\RecipeManagement.Core.deps.json
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\bin\Debug\net10.0\RecipeManagement.Core.dll
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\bin\Debug\net10.0\RecipeManagement.Core.pdb
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\RecipeManagement.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\RecipeManagement.Core.AssemblyInfoInputs.cache
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\RecipeManagement.Core.AssemblyInfo.cs
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\RecipeManagement.Core.csproj.CoreCompileInputs.cache
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\RecipeManagement.Core.dll
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\refint\RecipeManagement.Core.dll
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\RecipeManagement.Core.pdb
+C:\Users\123\LocalGit\Assignment 1\RecipeManager\RecipeManagement.Core\obj\Debug\net10.0\ref\RecipeManagement.Core.dll
