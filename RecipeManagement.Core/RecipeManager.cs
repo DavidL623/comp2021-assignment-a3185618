@@ -21,6 +21,8 @@ public sealed class RecipeManager : IRecipeManager
 
     private Stack<int> RemovedRecipes = new();
 
+    private Queue<string> CookInstructions = new();
+
     public RecipeManager(IEnumerable<Recipe> recipes)
     {
         // TODO Part A: validate recipes and build Dictionary<int, Recipe>.
@@ -38,7 +40,7 @@ public sealed class RecipeManager : IRecipeManager
     public int RecipeCount => recipe.Count;
     public int ShoppingItemCount => ShoppingList.Count;
     public int CookingPlanCount => CookPlan.Count;
-    public int PendingInstructionCount => 0;
+    public int PendingInstructionCount => CookInstructions.Count;
     public int RemovedRecipeCount => RemovedRecipes.Count;
 
     public bool AddRecipe(Recipe recipe)
@@ -167,14 +169,44 @@ public sealed class RecipeManager : IRecipeManager
         return new List<int>(CookPlan);
     }
 
-    public bool StartCooking(int recipeId) =>
-        throw new NotImplementedException("Part A: implement StartCooking.");
+    public bool StartCooking(int recipeId)
+    {
+        if (!recipe.ContainsKey(recipeId))
+        {
+            return false;
+        }
+        if (recipe[recipeId].Instructions.Count == 0)
+        {
+            return false;
+        }
 
-    public string? PeekNextInstruction() =>
-        throw new NotImplementedException("Part A: implement PeekNextInstruction.");
+        CookInstructions.Clear();
+        foreach (var i in recipe[recipeId].Instructions)
+        {
+            CookInstructions.Enqueue(i);
+        }
+        return true;
+    }
 
-    public string? CompleteNextInstruction() =>
-        throw new NotImplementedException("Part A: implement CompleteNextInstruction.");
+    public string? PeekNextInstruction()
+    {
+        if (CookInstructions.Count == 0)
+        {
+            return null;
+        }
+
+        return CookInstructions.Peek();
+    }
+
+    public string? CompleteNextInstruction()
+    {
+        if (CookInstructions.Count == 0)
+        {
+            return null;
+        }
+
+        return CookInstructions.Dequeue();
+    }
 
     public IReadOnlyList<Recipe> SearchByTitle(string searchText) =>
         throw new NotImplementedException("Part B: implement SearchByTitle.");
