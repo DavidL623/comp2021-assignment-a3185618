@@ -75,16 +75,20 @@ public sealed class RecipeManager : IRecipeManager
 
     public bool RemoveRecipe(int recipeId)
     {
-        
-        if (this.recipe.ContainsKey(recipeId))
-        {
-            this.recipe.Remove(recipeId);
-            return true;
-        }
-        else
+         if (!recipe.ContainsKey(recipeId))
         {
             return false;
         }
+
+        if (CookPlan.Contains(recipeId))
+        {
+            return false;
+        }
+
+        recipe.Remove(recipeId);
+        return true;
+        
+        
     }
 
     public int AddIngredientsToShoppingList(int recipeId)

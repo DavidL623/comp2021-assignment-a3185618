@@ -6,8 +6,77 @@ namespace RecipeManagement.Tests;
 /// <summary>
 /// Example tests from the assignment specification. Add your own tests as you work.
 /// </summary>
+
+
+
 public sealed class RecipeManagerTests
 {
+    [Fact]
+    public void TestAddRecipe()
+    {
+        var manager = CreateManager();
+
+        var recipe = new Recipe
+        {
+            Id = 30,
+            Title = "Recipe C"
+        };
+
+        Assert.True(manager.AddRecipe(recipe));
+        Assert.Equal(3, manager.RecipeCount);
+        Assert.Equal("Recipe C", manager.FindRecipe(30)?.Title);
+
+    }
+
+    [Fact]
+    public void TestDuplicateRecipe()
+    {
+        var manager = CreateManager();
+
+        var recipe = new Recipe
+        {
+            Id = 10,
+            Title = "OneMore Recipe A"
+        };
+
+        Assert.False(manager.AddRecipe(recipe));
+        Assert.Equal(2, manager.RecipeCount);
+        Assert.Equal("Recipe A", manager.FindRecipe(10)?.Title);
+
+    }
+
+    [Fact]
+    public void TestFindeRecipe()
+    {
+        var manager = CreateManager();
+
+        Assert.Null(manager.FindRecipe(777));
+    }
+
+    [Fact]
+    public void TestRemoveRecipe()
+    {
+        var manager = CreateManager();
+
+        var recipe = new Recipe
+        {
+            Id = 11,
+            Title = "Recipe 11"
+        };
+
+        Assert.True(manager.AddRecipe(recipe));
+
+        Assert.False(manager.RemoveRecipe(777));
+        Assert.True(manager.RemoveRecipe(11));
+        Assert.Equal(2, manager.RecipeCount);
+        Assert.Null(manager.FindRecipe(11));
+
+        Assert.True(manager.AddRecipeToCookingPlan(10));
+        Assert.False(manager.RemoveRecipe(10));
+    }
+
+  
+
     [Fact]
     public void Constructor_BuildsRecipeDictionary()
     {
