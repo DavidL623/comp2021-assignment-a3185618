@@ -35,8 +35,23 @@ public sealed class RecipeManager : IRecipeManager
     public int PendingInstructionCount => 0;
     public int RemovedRecipeCount => 0;
 
-    public bool AddRecipe(Recipe recipe) =>
-        throw new NotImplementedException("Part A: implement AddRecipe.");
+    public bool AddRecipe(Recipe recipe)
+    {
+        if (recipe == null)
+        {
+            throw new ArgumentNullException(nameof(recipe));
+        }
+
+        if (this.recipe.ContainsKey(recipe.Id))
+        {
+            return false;
+        }
+        else
+        {
+            this.recipe.Add(recipe.Id, recipe);
+            return true;
+        }
+    }
 
     public Recipe? FindRecipe(int recipeId)
     {
@@ -50,8 +65,19 @@ public sealed class RecipeManager : IRecipeManager
         }
     }
 
-    public bool RemoveRecipe(int recipeId) =>
-        throw new NotImplementedException("Part A: implement RemoveRecipe.");
+    public bool RemoveRecipe(int recipeId)
+    {
+        
+        if (this.recipe.ContainsKey(recipeId))
+        {
+            this.recipe.Remove(recipeId);
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
 
     public int AddIngredientsToShoppingList(int recipeId) =>
         throw new NotImplementedException("Part A: implement AddIngredientsToShoppingList.");
