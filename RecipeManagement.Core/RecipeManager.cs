@@ -37,7 +37,7 @@ public sealed class RecipeManager : IRecipeManager
 
     public int RecipeCount => recipe.Count;
     public int ShoppingItemCount => ShoppingList.Count;
-    public int CookingPlanCount => 0;
+    public int CookingPlanCount => CookPlan.Count;
     public int PendingInstructionCount => 0;
     public int RemovedRecipeCount => RemovedRecipes.Count;
 
@@ -162,8 +162,10 @@ public sealed class RecipeManager : IRecipeManager
         return RemovedRecipes.Peek();
     }
 
-    public IReadOnlyList<int> GetCookingPlan() =>
-        throw new NotImplementedException("Part A: implement GetCookingPlan.");
+    public IReadOnlyList<int> GetCookingPlan()
+    {
+        return new List<int>(CookPlan);
+    }
 
     public bool StartCooking(int recipeId) =>
         throw new NotImplementedException("Part A: implement StartCooking.");
