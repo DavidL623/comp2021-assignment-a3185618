@@ -15,6 +15,8 @@ public sealed class RecipeManager : IRecipeManager
 
     private Dictionary<int, Recipe> recipe = new Dictionary<int, Recipe>();
 
+    private List<string> ShoppingList = new();
+
     public RecipeManager(IEnumerable<Recipe> recipes)
     {
         // TODO Part A: validate recipes and build Dictionary<int, Recipe>.
@@ -30,7 +32,7 @@ public sealed class RecipeManager : IRecipeManager
     }
 
     public int RecipeCount => recipe.Count;
-    public int ShoppingItemCount => 0;
+    public int ShoppingItemCount => ShoppingList.Count;
     public int CookingPlanCount => 0;
     public int PendingInstructionCount => 0;
     public int RemovedRecipeCount => 0;
@@ -79,8 +81,20 @@ public sealed class RecipeManager : IRecipeManager
         }
     }
 
-    public int AddIngredientsToShoppingList(int recipeId) =>
-        throw new NotImplementedException("Part A: implement AddIngredientsToShoppingList.");
+    public int AddIngredientsToShoppingList(int recipeId)
+    {
+        Recipe? foundRecipe = FindRecipe(recipeId);
+
+        if (foundRecipe == null)
+        {
+            return 0;
+        }
+        foreach (var i in foundRecipe.Ingredients)
+        {
+            ShoppingList.Add(i);
+        }
+        return foundRecipe.Ingredients.Count;
+    }
 
     public IReadOnlyList<string> GetShoppingList() =>
         throw new NotImplementedException("Part A: implement GetShoppingList.");
