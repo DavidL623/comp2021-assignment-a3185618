@@ -17,6 +17,10 @@ public sealed class RecipeManager : IRecipeManager
 
     private List<string> ShoppingList = new();
 
+    private LinkedList<int> CookPlan = new();
+
+    private Stack<int> RemovedRecipes = new();
+
     public RecipeManager(IEnumerable<Recipe> recipes)
     {
         // TODO Part A: validate recipes and build Dictionary<int, Recipe>.
@@ -35,7 +39,7 @@ public sealed class RecipeManager : IRecipeManager
     public int ShoppingItemCount => ShoppingList.Count;
     public int CookingPlanCount => 0;
     public int PendingInstructionCount => 0;
-    public int RemovedRecipeCount => 0;
+    public int RemovedRecipeCount => RemovedRecipes.Count;
 
     public bool AddRecipe(Recipe recipe)
     {
@@ -105,17 +109,58 @@ public sealed class RecipeManager : IRecipeManager
         ShoppingList.Clear();
     }
 
-    public bool AddRecipeToCookingPlan(int recipeId) =>
-        throw new NotImplementedException("Part A: implement AddRecipeToCookingPlan.");
+    public bool AddRecipeToCookingPlan(int recipeId)
+    {
+        if (!recipe.ContainsKey(recipeId))
+        {
+            return false;
+        }
 
-    public bool RemoveRecipeFromCookingPlan(int recipeId) =>
-        throw new NotImplementedException("Part A: implement RemoveRecipeFromCookingPlan.");
+        if (CookPlan.Contains(recipeId))
+        {
+            return false;
+        }
+        
+        CookPlan.AddLast(recipeId);
+        return true;
+    }
 
-    public bool RestoreLastRemovedRecipe() =>
-        throw new NotImplementedException("Part A: implement RestoreLastRemovedRecipe.");
+    public bool RemoveRecipeFromCookingPlan(int recipeId)
+    {
+        if (this.CookPlan.Contains(recipeId))
+        {
+            CookPlan.Remove(recipeId);
+            RemovedRecipes.Push(recipeId);
+            return true;
+        }
+        return false;
+    }
 
-    public int? PeekLastRemovedRecipe() =>
-        throw new NotImplementedException("Part A: implement PeekLastRemovedRecipe.");
+    public bool RestoreLastRemovedRecipe()
+    {
+        if (RemovedRecipes.Count == 0)
+        {
+            return false;
+        }
+        
+        if (recipe.ContainsKey(RemovedRecipes.Peek()) && !CookPlan.Contains(RemovedRecipes.Peek()))
+        {
+            var i = RemovedRecipes.Pop();
+            CookPlan.AddLast(i);
+            return true;
+        }
+
+        return false;
+    }
+
+    public int? PeekLastRemovedRecipe()
+    {
+        if (RemovedRecipes.Count == 0)
+        {
+            return null;
+        }
+        return RemovedRecipes.Peek();
+    }
 
     public IReadOnlyList<int> GetCookingPlan() =>
         throw new NotImplementedException("Part A: implement GetCookingPlan.");
