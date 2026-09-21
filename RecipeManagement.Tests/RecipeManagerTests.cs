@@ -175,9 +175,48 @@ public sealed class RecipeManagerTests
         Assert.Equal(numbers, manager.GetCookingPlan());
     }
 
+    [Fact]
+    public void TestStartCooking()
+    {
+        var manager = CreateManager();
+
+        Assert.False(manager.StartCooking(99));
+        Assert.False(manager.StartCooking(20));
+        Assert.Equal(0, manager.PendingInstructionCount);
+
+        Assert.True(manager.StartCooking(10));
+        Assert.Equal(2, manager.PendingInstructionCount);
+    }
+
+    [Fact]
+    public void TestPeekNextInstruction()
+    {
+        var manager = CreateManager();
+
+        Assert.Null(manager.PeekNextInstruction());
+
+        Assert.True(manager.StartCooking(10));
+
+        Assert.Equal("First step", manager.PeekNextInstruction());
+    }
+
+    [Fact]
+    public void TestCompleteNextInstruction()
+    {
+        var manager = CreateManager();
+
+        Assert.Null(manager.PeekNextInstruction());
+
+        Assert.True(manager.StartCooking(10));
+
+        Assert.Equal("First step", manager.CompleteNextInstruction());
+        Assert.Equal("Second step", manager.CompleteNextInstruction());
+        Assert.Equal(0, manager.PendingInstructionCount);
+    }
 
 
-  
+
+
 
     [Fact]
     public void Constructor_BuildsRecipeDictionary()
