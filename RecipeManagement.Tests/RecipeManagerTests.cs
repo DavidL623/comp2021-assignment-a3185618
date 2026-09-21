@@ -75,6 +75,68 @@ public sealed class RecipeManagerTests
         Assert.False(manager.RemoveRecipe(10));
     }
 
+    [Fact]
+    public void TestAddIngredientsToShoppingList()
+    {
+        var manager = CreateManager();
+
+        Assert.Equal(0, manager.AddIngredientsToShoppingList(1234));
+        Assert.Equal(1, manager.AddIngredientsToShoppingList(10));
+        Assert.Equal(1, manager.ShoppingItemCount);
+    }
+
+    [Fact]
+    public void TestGetShoppingList()
+    {
+        var manager = CreateManager();
+
+        Assert.Empty(manager.GetShoppingList());
+
+        manager.AddIngredientsToShoppingList(10);
+
+        Assert.Equal("1 apple", manager.GetShoppingList()[0]);
+    }
+
+    [Fact]
+    public void TestClearShoppingList()
+    {
+        var manager = CreateManager();
+
+        manager.AddIngredientsToShoppingList(10);
+
+        Assert.Equal(1, manager.ShoppingItemCount);
+
+        manager.ClearShoppingList();
+
+        Assert.Equal(0, manager.ShoppingItemCount);
+    }
+
+    [Fact]
+    public void TestAddRecipeToCookingPlan()
+    {
+        var manager = CreateManager();
+
+        Assert.False(manager.AddRecipeToCookingPlan(30));
+
+        Assert.True(manager.AddRecipeToCookingPlan(20));
+        Assert.False(manager.AddRecipeToCookingPlan(20));
+        Assert.Equal(1, manager.CookingPlanCount);
+    }
+
+    [Fact]
+    public void TestRemoveRecipeFromCookingPlan()
+    {
+        var manager = CreateManager();
+
+        Assert.True(manager.AddRecipeToCookingPlan(20));
+
+        Assert.True(manager.RemoveRecipeFromCookingPlan(20));
+        Assert.Equal(1, manager.RemovedRecipeCount);
+
+        Assert.False(manager.RemoveRecipeFromCookingPlan(2000));
+    }
+
+
   
 
     [Fact]
