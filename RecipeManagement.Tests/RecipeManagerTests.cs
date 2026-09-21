@@ -141,10 +141,17 @@ public sealed class RecipeManagerTests
     {
         var manager = CreateManager();
 
+        Assert.False(manager.RestoreLastRemovedRecipe());
+
         manager.AddRecipeToCookingPlan(10);
         manager.RemoveRecipeFromCookingPlan(10);
 
         Assert.Equal(10, manager.PeekLastRemovedRecipe());
+
+        manager.AddRecipeToCookingPlan(10);
+        Assert.False(manager.RestoreLastRemovedRecipe());
+
+        manager.RemoveRecipeFromCookingPlan(10);
         Assert.True(manager.RemoveRecipe(10));
 
         Assert.False(manager.RestoreLastRemovedRecipe());
@@ -205,7 +212,7 @@ public sealed class RecipeManagerTests
     {
         var manager = CreateManager();
 
-        Assert.Null(manager.PeekNextInstruction());
+        Assert.Null(manager.CompleteNextInstruction());
 
         Assert.True(manager.StartCooking(10));
 
