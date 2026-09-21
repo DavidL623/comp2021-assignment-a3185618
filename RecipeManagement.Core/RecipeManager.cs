@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
 
 namespace RecipeManagement.Core;
 
@@ -11,7 +10,6 @@ namespace RecipeManagement.Core;
 /// </summary>
 public sealed class RecipeManager : IRecipeManager
 {
-    // TODO Part A: add your private collection fields here.
 
     private Dictionary<int, Recipe> recipe = new Dictionary<int, Recipe>();
 
@@ -25,7 +23,7 @@ public sealed class RecipeManager : IRecipeManager
 
     public RecipeManager(IEnumerable<Recipe> recipes)
     {
-        // TODO Part A: validate recipes and build Dictionary<int, Recipe>.
+
         if (recipes == null)
         {
             throw new ArgumentNullException(nameof(recipes));
@@ -33,8 +31,24 @@ public sealed class RecipeManager : IRecipeManager
 
         foreach (var i in recipes)
         {
+            if (i.Id <= 0)
+            {
+            throw new ArgumentException("ID must be positive");
+            }
+
+            if (string.IsNullOrWhiteSpace(i.Title))
+            {
+                throw new ArgumentException("Title cannot be blank");
+            }
+
+            if (this.recipe.ContainsKey(i.Id))
+            {
+                throw new ArgumentException("This ID already exists");
+            }
+
             this.recipe.Add(i.Id, i);
         }
+
     }
 
     public int RecipeCount => recipe.Count;
@@ -48,6 +62,16 @@ public sealed class RecipeManager : IRecipeManager
         if (recipe == null)
         {
             throw new ArgumentNullException(nameof(recipe));
+        }
+
+        if (recipe.Id <= 0)
+        {
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(recipe.Title))
+        {
+            return false;      
         }
 
         if (this.recipe.ContainsKey(recipe.Id))

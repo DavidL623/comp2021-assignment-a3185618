@@ -46,7 +46,7 @@ public sealed class RecipeManagerTests
     }
 
     [Fact]
-    public void TestFindeRecipe()
+    public void TestFindRecipe()
     {
         var manager = CreateManager();
 
