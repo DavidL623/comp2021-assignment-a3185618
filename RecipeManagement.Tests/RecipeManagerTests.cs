@@ -136,6 +136,46 @@ public sealed class RecipeManagerTests
         Assert.False(manager.RemoveRecipeFromCookingPlan(2000));
     }
 
+    [Fact]
+    public void TestRestoreLastRemovedRecipe()
+    {
+        var manager = CreateManager();
+
+        manager.AddRecipeToCookingPlan(10);
+        manager.RemoveRecipeFromCookingPlan(10);
+
+        Assert.Equal(10, manager.PeekLastRemovedRecipe());
+        Assert.True(manager.RemoveRecipe(10));
+
+        Assert.False(manager.RestoreLastRemovedRecipe());
+    }
+
+    [Fact]
+    public void TestPeekLastRemovedRecipe()
+    {
+        var manager = CreateManager();
+        Assert.Null(manager.PeekLastRemovedRecipe());
+
+        manager.AddRecipeToCookingPlan(10);
+        manager.RemoveRecipeFromCookingPlan(10);
+
+        Assert.Equal(10, manager.PeekLastRemovedRecipe());
+    }
+
+    [Fact]
+    public void TestGetCookingPlan()
+    {
+        var manager = CreateManager();
+
+        Assert.Empty(manager.GetCookingPlan());
+
+        manager.AddRecipeToCookingPlan(10);
+
+        var numbers = new int[] { 10 };
+        Assert.Equal(numbers, manager.GetCookingPlan());
+    }
+
+
 
   
 
