@@ -221,6 +221,60 @@ public sealed class RecipeManagerTests
         Assert.Equal(0, manager.PendingInstructionCount);
     }
 
+    // Part B Testing:
+    
+    [Fact]
+    public void TestSearchByTitle()
+    {
+        var manager = CreateManager();
+        
+        var i = manager.SearchByTitle("recipe");
+
+        Assert.Equal(2, i.Count);
+
+        var a = manager.SearchByTitle("A");
+        Assert.Contains(a, x => x.Title == "Recipe A");
+
+        var b = manager.SearchByTitle("B");
+        Assert.Contains(b, x => x.Title == "Recipe B");
+    }
+
+    [Fact]
+    public void TestSearchByIngredient()
+    {
+        var manager = CreateManager();
+        
+        var i = manager.SearchByIngredient("ApPlE");
+
+        Assert.Single(i);
+
+        Assert.Contains(i, x => x.Title == "Recipe A");
+
+    }
+
+    [Fact]
+    public void TestGetHighestProteinRecipes()
+    {
+        var manager = CreateManager();
+        var i = new List<Recipe>();
+        Assert.Equal(i, manager.GetHighestProteinRecipes(0));
+
+        var a = new List<Recipe>
+        {
+            new Recipe { Id = 1, Title = "A", Nutrition = new NutritionInfo { ProteinG = 30 } },
+            new Recipe { Id = 2, Title = "B", Nutrition = new NutritionInfo { ProteinG = 20 } }
+        };
+
+        var manager1 = new RecipeManager(a);
+        var b = manager1.GetHighestProteinRecipes(2);
+
+        Assert.Equal(2, b.Count);
+        Assert.Equal("A", b[0].Title);
+        Assert.Equal("B", b[1].Title);
+    }
+
+
+
 
 
 
