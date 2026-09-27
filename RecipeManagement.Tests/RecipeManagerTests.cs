@@ -249,7 +249,6 @@ public sealed class RecipeManagerTests
         Assert.Single(i);
 
         Assert.Contains(i, x => x.Title == "Recipe A");
-
     }
 
     [Fact]
@@ -271,6 +270,62 @@ public sealed class RecipeManagerTests
         Assert.Equal(2, b.Count);
         Assert.Equal("A", b[0].Title);
         Assert.Equal("B", b[1].Title);
+    }
+
+    [Fact]
+    public void TestAddSavedRecipe()
+    {
+        var manager = CreateManager();
+
+        Assert.True(manager.AddSavedRecipe(10));
+
+        Assert.False(manager.AddSavedRecipe(10));
+
+        Assert.False(manager.AddSavedRecipe(70));
+
+    }
+
+    [Fact]
+    public void TestRemoveSavedRecipe()
+    {
+        var manager = CreateManager();
+
+        Assert.True(manager.AddSavedRecipe(10));
+
+        Assert.True(manager.RemoveSavedRecipe(10));
+        Assert.False(manager.RemoveSavedRecipe(10));
+
+        Assert.False(manager.RemoveSavedRecipe(20));
+        Assert.True(manager.AddSavedRecipe(20));
+        Assert.True(manager.RemoveSavedRecipe(20));
+
+    }
+
+    [Fact]
+    public void TestIsRecipeSaved()
+    {
+        var manager = CreateManager();
+
+        Assert.True(manager.AddSavedRecipe(10));
+
+        Assert.True(manager.IsRecipeSaved(10));
+        Assert.False(manager.IsRecipeSaved(20));
+
+        Assert.True(manager.AddSavedRecipe(20));
+        Assert.True(manager.IsRecipeSaved(20));
+
+    }
+
+    [Fact]
+    public void TestGetSavedRecipes()
+    {
+        var manager = CreateManager();
+
+        Assert.True(manager.AddSavedRecipe(10));
+
+        var result1 = manager.GetSavedRecipes();
+        Assert.Contains(10, result1);
+
     }
 
 
