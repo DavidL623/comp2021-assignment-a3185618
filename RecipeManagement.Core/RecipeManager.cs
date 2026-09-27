@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO.Pipelines;
 
 namespace RecipeManagement.Core;
 
@@ -20,6 +22,8 @@ public sealed class RecipeManager : IRecipeManager
     private Stack<int> RemovedRecipes = new();
 
     private Queue<string> CookInstructions = new();
+
+    private List<int> Savedrecipe = new();
 
     public RecipeManager(IEnumerable<Recipe> recipes)
     {
@@ -236,24 +240,81 @@ public sealed class RecipeManager : IRecipeManager
         return CookInstructions.Dequeue();
     }
 
-    public IReadOnlyList<Recipe> SearchByTitle(string searchText) =>
-        throw new NotImplementedException("Part B: implement SearchByTitle.");
+    public IReadOnlyList<Recipe> SearchByTitle(string searchText)
+    {
+        if (string.IsNullOrWhiteSpace(searchText))
+        {
+            return recipe.Values.ToList();
+        }
+       
+        var result = recipe.Values.Where(x => x.Title.Contains(searchText, StringComparison.OrdinalIgnoreCase)).ToList();
+        return result;
+        
+    }
 
-    public IReadOnlyList<Recipe> SearchByIngredient(string searchText) =>
-        throw new NotImplementedException("Part B: implement SearchByIngredient.");
+    public IReadOnlyList<Recipe> SearchByIngredient(string searchText) 
+    {
+        
+        var result = recipe.Values.Where(x => x.Ingredients.Any(i => i.Contains(searchText, StringComparison.OrdinalIgnoreCase))).ToList();
+        return result;
+        
+    }
 
-    public IReadOnlyList<Recipe> GetHighestProteinRecipes(int count) =>
-        throw new NotImplementedException("Part B: implement GetHighestProteinRecipes.");
+    public IReadOnlyList<Recipe> GetHighestProteinRecipes(int count) 
+    {
+        if (count <= 0)
+        {
+            return  new List<Recipe>();
+        }
 
-    public bool AddSavedRecipe(int recipeId) =>
-        throw new NotImplementedException("Part B: implement AddSavedRecipe.");
+        var result = recipe.Values.Where(x => x.Nutrition != null && x.Nutrition.ProteinG != null)
+        .OrderByDescending(i => i.Nutrition.ProteinG).Take(count).ToList();
 
-    public bool RemoveSavedRecipe(int recipeId) =>
-        throw new NotImplementedException("Part B: implement RemoveSavedRecipe.");
+        return result;
 
-    public bool IsRecipeSaved(int recipeId) =>
-        throw new NotImplementedException("Part B: implement IsRecipeSaved.");
+    }
 
-    public IReadOnlyList<int> GetSavedRecipes() =>
-        throw new NotImplementedException("Part B: implement GetSavedRecipes.");
+    public bool AddSavedRecipe(int recipeId)
+    {
+        if (Savedrecipe.Contains(recipeId))
+        {
+            return false;
+        }
+
+        if (!recipe.ContainsKey(recipeId))
+        {
+            return false;
+        }
+        
+        Savedrecipe.Add(recipeId);
+        return true;
+    }
+
+    public bool RemoveSavedRecipe(int recipeId)
+    {
+        if (!Savedrecipe.Contains(recipeId))
+        {
+            return false;
+        }
+
+        Savedrecipe.Remove(recipeId);
+        return true;
+    }
+
+
+    public bool IsRecipeSaved(int recipeId)
+    {
+        if (!Savedrecipe.Contains(recipeId))
+        {
+            return false;
+        }
+
+        return true;
+
+    }
+
+    public IReadOnlyList<int> GetSavedRecipes()
+    {
+        return Savedrecipe;
+    }
 }
