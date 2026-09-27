@@ -325,7 +325,24 @@ public sealed class RecipeManagerTests
 
         var result1 = manager.GetSavedRecipes();
         Assert.Contains(10, result1);
+    }
 
+    [Fact]
+    public void TestPartBWorkflow()
+    {
+        var manager = CreateManager();
+
+        var i = manager.SearchByTitle("recipe");
+
+        Assert.Equal(2, i.Count);
+
+        manager.GetHighestProteinRecipes(2);
+
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.True(manager.IsRecipeSaved(10));
+
+        Assert.True(manager.RemoveSavedRecipe(10));
+        Assert.False(manager.IsRecipeSaved(10));
     }
 
 
