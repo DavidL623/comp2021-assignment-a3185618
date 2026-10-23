@@ -37,4 +37,9 @@ Until you implement `RecipeManager`, menu options print a **Not implemented** me
 
 ## AI acknowledgement
 
-Include the required AI acknowledgement statement in your submission as described in the assignment specification.
+I used ChatGPT to help me understand the concept and the problems.
+I did not use or copy AI-generated code or other material in my work and use it for submission.
+I developed and build the project by myself based on my understanding of the course material.
+
+AI helped me to review and understand collections that are used in this project.
+
