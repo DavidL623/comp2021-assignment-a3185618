@@ -33,24 +33,24 @@ public sealed class RecipeManager : IRecipeManager
             throw new ArgumentNullException(nameof(recipes));
         }
 
-        foreach (var i in recipes)
+        foreach (var recipe1 in recipes)
         {
-            if (i.Id <= 0)
+            if (recipe1.Id <= 0)
             {
             throw new ArgumentException("ID must be positive");
             }
 
-            if (string.IsNullOrWhiteSpace(i.Title))
+            if (string.IsNullOrWhiteSpace(recipe1.Title))
             {
                 throw new ArgumentException("Title cannot be blank");
             }
 
-            if (this.recipe.ContainsKey(i.Id))
+            if (this.recipe.ContainsKey(recipe1.Id))
             {
                 throw new ArgumentException("This ID already exists");
             }
 
-            this.recipe.Add(i.Id, i);
+            this.recipe.Add(recipe1.Id, recipe1);
         }
 
     }
@@ -127,9 +127,9 @@ public sealed class RecipeManager : IRecipeManager
         {
             return 0;
         }
-        foreach (var i in foundRecipe.Ingredients)
+        foreach (var ingredient in foundRecipe.Ingredients)
         {
-            ShoppingList.Add(i);
+            ShoppingList.Add(ingredient);
         }
         return foundRecipe.Ingredients.Count;
     }
@@ -179,8 +179,8 @@ public sealed class RecipeManager : IRecipeManager
         
         if (recipe.ContainsKey(RemovedRecipes.Peek()) && !CookPlan.Contains(RemovedRecipes.Peek()))
         {
-            var i = RemovedRecipes.Pop();
-            CookPlan.AddLast(i);
+            var recipeID = RemovedRecipes.Pop();
+            CookPlan.AddLast(recipeID);
             return true;
         }
 
@@ -213,9 +213,9 @@ public sealed class RecipeManager : IRecipeManager
         }
 
         CookInstructions.Clear();
-        foreach (var i in recipe[recipeId].Instructions)
+        foreach (var instruction in recipe[recipeId].Instructions)
         {
-            CookInstructions.Enqueue(i);
+            CookInstructions.Enqueue(instruction);
         }
         return true;
     }
@@ -247,16 +247,16 @@ public sealed class RecipeManager : IRecipeManager
             return recipe.Values.ToList();
         }
        
-        var result = recipe.Values.Where(x => x.Title.Contains(searchText, StringComparison.OrdinalIgnoreCase)).ToList();
-        return result;
+        var title = recipe.Values.Where(x => x.Title.Contains(searchText, StringComparison.OrdinalIgnoreCase)).ToList();
+        return title;
         
     }
 
     public IReadOnlyList<Recipe> SearchByIngredient(string searchText) 
     {
         
-        var result = recipe.Values.Where(x => x.Ingredients.Any(i => i.Contains(searchText, StringComparison.OrdinalIgnoreCase))).ToList();
-        return result;
+        var ingredient = recipe.Values.Where(x => x.Ingredients.Any(i => i.Contains(searchText, StringComparison.OrdinalIgnoreCase))).ToList();
+        return ingredient;
         
     }
 
@@ -267,10 +267,10 @@ public sealed class RecipeManager : IRecipeManager
             return  new List<Recipe>();
         }
 
-        var result = recipe.Values.Where(x => x.Nutrition != null && x.Nutrition.ProteinG != null)
+        var proteinRecipe = recipe.Values.Where(x => x.Nutrition != null && x.Nutrition.ProteinG != null)
         .OrderByDescending(i => i.Nutrition.ProteinG).Take(count).ToList();
 
-        return result;
+        return proteinRecipe;
 
     }
 
